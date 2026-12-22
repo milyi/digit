@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>우리 학교 네컷</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#b3142a">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+<section id="home" class="on">
+  <button id="staff" aria-label="담당자 설정 (길게 누르기)"></button>
+  <div class="hero"><h1 id="title"></h1><p>네 번 찍고, 바로 뽑아 가세요</p>
+    <div class="pick" id="layouts" role="group" aria-label="사진 모양">
+      <button data-l="grid"><svg viewBox="0 0 40 60"><rect width="40" height="60" rx="3"/><path d="M4 4h15v22H4zM21 4h15v22H21zM4 28h15v22H4zM21 28h15v22H21z"/></svg><span>큰 네컷 한 장</span></button>
+      <button data-l="strip"><svg viewBox="0 0 40 60"><rect width="40" height="60" rx="3"/><path d="M3 4h15v10H3zM3 16h15v10H3zM3 28h15v10H3zM3 40h15v10H3zM22 4h15v10H22zM22 16h15v10H22zM22 28h15v10H22zM22 40h15v10H22z"/></svg><span>잘라서 둘이 나누기</span></button>
+    </div>
+    <button id="start" class="big">촬영 시작</button>
+    <p class="note">사진은 이 앱에 저장되지 않고, 인쇄가 끝나면 지워져요.</p></div>
+</section>
+<section id="shoot"><div id="stage"><video id="cam" autoplay playsinline muted></video><b id="num"></b></div>
+  <div class="bar"><span id="dots"></span><span id="msg"></span><button id="cancel">그만하기</button></div><i id="flash"></i></section>
+<section id="review"><img id="shot" alt="완성된 네컷 사진">
+  <div class="side"><h2>프레임 색을 골라 주세요</h2><div id="colors" role="group" aria-label="프레임 색"></div>
+  <button id="print" class="big">인쇄하기</button><button id="again">다시 찍기</button><p class="note" id="left"></p></div></section>
+<section id="done"><div><h2>프린터에서 사진이 나와요</h2><p>프린터가 완전히 멈춘 뒤에 사진을 꺼내 주세요.</p>
+  <button id="finish" class="big">사진 지우고 끝내기</button><button id="reprint">사진이 안 나오면 다시 인쇄</button><p class="note" id="left2"></p></div></section>
+<dialog id="set"><form method="dialog"><h2>담당자 설정</h2>
+  <label>행사 이름<input id="s-name" maxlength="18"></label>
+  <label>사진 사이 카운트다운<select id="s-sec"><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option></select></label>
+  <label>카메라<select id="s-face"><option value="user">앞면</option><option value="environment">뒷면</option></select></label>
+  <label class="ck"><input type="checkbox" id="s-auto">촬영이 끝나면 인쇄 창 바로 열기</label>
+  <p>인쇄 요청 <b id="s-count"></b>장 <button type="button" id="s-zero">0으로</button></p>
+  <button id="s-ok" class="big">저장</button></form></dialog>
+<div id="err" role="alert"></div>
+</div>
+<img id="paper" alt="">
+<script src="app.js"></script></body></html>
